@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Práctica 4 - Pablo Gamez</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0e17;
+      --panel: #0f1520;
+      --border: #1e3a5f;
+      --accent: #00c8ff;
+      --text: #cce8ff;
+      --dim: #4a7090;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      width: 100%;
+      max-width: 780px;
+      box-shadow: 0 0 60px rgba(0,200,255,0.07);
+      animation: fadein 0.6s ease both;
+    }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.r { background: #c0392b; }
+    .dot.y { background: #e67e22; }
+    .dot.g { background: #27ae60; }
+    .topbar span { margin-left: auto; color: var(--accent); }
+    .body { padding: 2.4rem 2.8rem; }
+    .univ { text-align: center; margin-bottom: 2rem; }
+    .univ .label {
+      font-size: 0.65rem;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .univ h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.6rem 0;
+      position: relative;
+    }
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 1px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+    }
+    .cell { background: var(--panel); padding: 0.9rem 1.1rem; }
+    .cell .k {
+      font-size: 0.6rem;
+      color: var(--dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .cell .v { font-size: 1rem; font-weight: 600; color: var(--text); }
+    .cell.full { grid-column: 1 / -1; }
+    .cell.accent .v { color: var(--accent); }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      color: var(--dim);
+      padding-top: 0.4rem;
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #27ae60;
+      box-shadow: 0 0 6px #27ae60;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .status .spacer { flex: 1; }
+    .status .port { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="topbar">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+      <span>HTTP SERVER :: ONLINE</span>
+    </div>
+    <div class="body">
+      <div class="univ">
+        <div class="label">Universidad de Colima</div>
+        <h1>Facultad de Telemática</h1>
+      </div>
+      <hr class="divider"/>
+      <div class="grid">
+        <div class="cell full accent">
+          <div class="k">Nombre</div>
+          <div class="v">Pablo Sergioabel Gamez Munguia</div>
+        </div>
+        <div class="cell">
+          <div class="k">Matrícula</div>
+          <div class="v">20133165</div>
+        </div>
+        <div class="cell">
+          <div class="k">Semestre</div>
+          <div class="v">4to Semestre</div>
+        </div>
+        <div class="cell full">
+          <div class="k">Materia</div>
+          <div class="v">Programación Distribuida de Servicios de Internet</div>
+        </div>
+        <div class="cell full">
+          <div class="k">Práctica</div>
+          <div class="v">Práctica 4 — Contenerizar el proyecto de servidor web con sus datos</div>
+        </div>
+        <div class="cell">
+          <div class="k">Docente</div>
+          <div class="v">Miguel Angel Aguayo Ortuño</div>
+        </div>
+        <div class="cell">
+          <div class="k">Carrera</div>
+          <div class="v">Ing. Tecnologías del Internet</div>
+        </div>
+      </div>
+      <div class="status">
+        <div class="pulse"></div>
+        <span>Servidor activo</span>
+        <span class="spacer"></span>
+        <span>Escuchando en puerto <span class="port">3000</span></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
